@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+/* GLYPH design system — tokens are CSS variables so light/dark switch at runtime. */
+@source inline("bg-hl-{yellow,green,blue,pink,purple}");
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --g-bg: #f8f8f7;
+  --g-surface: #ffffff;
+  --g-surface-2: #f3f3f1;
+  --g-hover: rgba(17, 24, 39, 0.045);
+  --g-border: rgba(17, 24, 39, 0.08);
+  --g-border-strong: rgba(17, 24, 39, 0.15);
+  --g-text: #15181c;
+  --g-muted: #686e77;
+  --g-faint: #9aa0a8;
+  --g-ink: #223f56;          /* brand navy */
+  --g-ink-fg: #ffffff;
+  --g-accent: #ff6d31;       /* brand orange — used sparingly */
+  --g-danger: #c2410c;
+  --g-success: #15803d;
+  --g-ring: rgba(34, 63, 86, 0.22);
+  --g-shadow: 0 1px 2px rgba(17, 24, 39, 0.04), 0 4px 16px rgba(17, 24, 39, 0.05);
+  color-scheme: light;
+}
+.dark {
+  --g-bg: #131518;
+  --g-surface: #1a1d21;
+  --g-surface-2: #22252a;
+  --g-hover: rgba(255, 255, 255, 0.05);
+  --g-border: rgba(255, 255, 255, 0.08);
+  --g-border-strong: rgba(255, 255, 255, 0.15);
+  --g-text: #eceef0;
+  --g-muted: #9aa0a8;
+  --g-faint: #6c727a;
+  --g-ink: #dfe7ee;
+  --g-ink-fg: #15181c;
+  --g-accent: #ff7a42;
+  --g-danger: #fb923c;
+  --g-success: #4ade80;
+  --g-ring: rgba(223, 231, 238, 0.2);
+  --g-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 20px rgba(0, 0, 0, 0.3);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--g-bg);
+  --color-surface: var(--g-surface);
+  --color-surface-2: var(--g-surface-2);
+  --color-hover: var(--g-hover);
+  --color-line: var(--g-border);
+  --color-line-strong: var(--g-border-strong);
+  --color-fg: var(--g-text);
+  --color-muted: var(--g-muted);
+  --color-faint: var(--g-faint);
+  --color-ink: var(--g-ink);
+  --color-ink-fg: var(--g-ink-fg);
+  --color-accent: var(--g-accent);
+  --color-danger: var(--g-danger);
+  --color-success: var(--g-success);
+  --color-hl-yellow: #eab308;
+  --color-hl-green: #22c55e;
+  --color-hl-blue: #3b82f6;
+  --color-hl-pink: #ec4899;
+  --color-hl-purple: #8b5cf6;
+  --font-sans: "Inter", ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --shadow-soft: var(--g-shadow);
+}
+
+html, body { background: var(--g-bg); color: var(--g-text); }
+body { font-family: var(--font-sans); font-size: 13.5px; line-height: 1.5; -webkit-font-smoothing: antialiased; margin: 0; }
+::selection { background: rgba(255, 109, 49, 0.22); }
+:focus-visible { outline: 2px solid var(--g-ring); outline-offset: 1px; }
+* { scrollbar-width: thin; scrollbar-color: var(--g-border-strong) transparent; }
+
+.wordmark { font-weight: 650; letter-spacing: 0.18em; font-size: 12px; }
+.clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.eyebrow { font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--g-faint); }
