@@ -1,12 +1,12 @@
 import { z } from 'zod';
-import { anchorSchema, colorSchema, platformSchema, roleSchema } from './entities';
+import { anchorSchema, colorSchema, platformSchema, roleSchema, safeUrl } from './entities';
 import { NOTE_MAX_CHARS } from '../constants';
 
 export const identitySchema = z.object({
   platform: platformSchema,
   externalId: z.string().min(1).max(200),
   title: z.string().max(1000),
-  url: z.string().max(4000),
+  url: safeUrl,
   projectId: z.string().max(200).nullable(),
   projectName: z.string().max(1000).nullable(),
 });

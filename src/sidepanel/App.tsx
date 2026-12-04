@@ -19,7 +19,9 @@ export function App() {
   const [query, setQuery] = useState('');
 
   const refreshContext = useCallback(async () => {
-    const t = await activeTab();
+    // `?tabId=N` binds the panel to a specific tab (e.g. when opened as a page).
+    const pinned = Number(new URLSearchParams(location.search).get('tabId'));
+    const t = Number.isInteger(pinned) && pinned > 0 ? await chrome.tabs.get(pinned).catch(() => undefined) : await activeTab();
     setTabId(t?.id ?? null);
     setCtx(t?.id !== undefined ? await tabContext(t.id) : null);
   }, []);

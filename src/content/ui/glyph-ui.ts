@@ -3,6 +3,8 @@ import type { HighlightColor } from '@/shared/types/models';
 import { HIGHLIGHT_COLORS } from '@/shared/types/models';
 import { h, icon, iconButton } from './dom';
 import { UI_CSS } from './styles';
+// Inlined as a data URL at build time: no web_accessible_resources needed.
+import brandMark from '@/shared/brand/glyph-mark-32.png?inline';
 
 export interface Rect { left: number; top: number; right: number; bottom: number; width: number; height: number }
 
@@ -62,9 +64,7 @@ export class GlyphUi {
     this.root.append(this.markers);
     this.shadow.append(style, this.root);
     doc.documentElement.appendChild(this.host);
-    let url = '';
-    try { url = chrome.runtime.getURL('brand/glyph-mark.png'); } catch { /* context gone */ }
-    this.brandUrl = url;
+    this.brandUrl = brandMark;
     this.syncTheme();
   }
 

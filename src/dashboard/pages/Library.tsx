@@ -160,7 +160,7 @@ function ConversationDetail({ id, notify }: { id: string; notify: Notify }) {
           <PageHeader title={c?.title || 'Untitled conversation'}
             subtitle={[c ? platformName(c.platform) : null, c?.projectName, c?.url ? undefined : 'Link unknown'].filter(Boolean).join(' · ')}
             actions={<>
-              {c?.url && <Button icon="external" onClick={() => chrome.tabs.create({ url: c.url })}>Open</Button>}
+              {c?.url && /^https?:\/\//i.test(c.url) && <Button icon="external" onClick={() => chrome.tabs.create({ url: c.url })}>Open</Button>}
               <Button icon="download" onClick={exportThis}>Export</Button>
               {confirmDelete
                 ? <Button variant="danger" icon="trash" onClick={async () => { try { await api('conversation.deleteAll', { conversationId: id }); notify('GLYPH data for this conversation deleted'); navigate('#/'); } catch (e) { notify(String(e), 'error'); } }}>Confirm delete</Button>

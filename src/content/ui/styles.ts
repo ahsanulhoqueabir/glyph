@@ -12,9 +12,7 @@ export const UI_CSS = `
 .root[data-theme="dark"] { --bg: #23262b; --fg: #eceef1; --muted: #9aa1ab; --border: rgba(255,255,255,.10);
   --hover: rgba(255,255,255,.07); --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 28px rgba(0,0,0,.45); }
 .surface { position: fixed; pointer-events: auto; background: var(--bg); color: var(--fg); border: 1px solid var(--border);
-  border-radius: 10px; box-shadow: var(--shadow); animation: glyph-in .12s ease-out; }
-@keyframes glyph-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .surface { animation: none; } }
+  border-radius: 10px; box-shadow: var(--shadow); }
 .hidden { display: none !important; }
 .toolbar { display: flex; align-items: center; gap: 2px; padding: 4px; }
 .swatch { width: 26px; height: 26px; border-radius: 7px; border: 0; background: transparent; display: grid; place-items: center; cursor: pointer; padding: 0; }

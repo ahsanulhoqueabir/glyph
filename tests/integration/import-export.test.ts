@@ -171,3 +171,17 @@ describe('import', () => {
     a.close(); b.close();
   });
 });
+
+describe('import security', () => {
+  it('rejects unsafe URLs smuggled into a backup', async () => {
+    const a = await makeDevice('A');
+    await seed(a);
+    const backup = await buildBackup(a);
+    backup.data.conversations[0]!.url = 'javascript:alert(1)';
+    const { checksumOf } = await import('@/services/import-export/export');
+    backup.checksum.value = await checksumOf(backup.data); // even with a valid checksum
+    const b = await makeDevice('B');
+    await expect(previewImport(b, backup)).rejects.toThrow(/http\(s\)/);
+    a.close(); b.close();
+  });
+});

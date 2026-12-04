@@ -57,9 +57,9 @@ export function HighlightItem({ a, note, actions, onOpen }: { a: Annotation; not
             <span>{formatRelativeTime(a.updatedAt)}</span>
           </div>
           {status === 'orphaned' && actions.reanchor && (
-            <div className="mt-2 text-[12px] text-muted leading-relaxed">
-              The text changed and GLYPH could not match it safely. Select the right passage in the conversation, then
-              <Button size="sm" variant="secondary" icon="anchor" className="ml-1.5" onClick={() => actions.reanchor!(a.id)}>Re-anchor</Button>
+            <div className="mt-2 rounded-lg bg-surface-2 px-2.5 py-2 text-[12px] text-muted leading-relaxed">
+              The text changed and GLYPH couldn't match it safely. Select the right passage in the conversation, then re-anchor.
+              <div className="mt-1.5"><Button size="sm" variant="secondary" icon="anchor" onClick={() => actions.reanchor!(a.id)}>Re-anchor to selection</Button></div>
             </div>
           )}
           {colors && <div className="mt-2"><ColorPicker value={a.color} onChange={(c) => { setColors(false); void guard(actions.notify, () => api('annotation.setColor', { id: a.id, color: c })); }} /></div>}

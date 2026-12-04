@@ -153,7 +153,7 @@ function PreviewBody({ preview, fileName }: { preview: ImportPreview; fileName: 
   ];
   return (
     <div className="flex flex-col gap-4 text-[13px]" data-testid="import-preview">
-      <div className="grid grid-cols-2 gap-x-6 gap-y-1.5 text-[12.5px]">
+      <div className="grid grid-cols-[110px_1fr] gap-x-6 gap-y-1.5 text-[12.5px]">
         <div className="text-muted">File</div><div className="truncate">{fileName}</div>
         <div className="text-muted">From device</div><div>{preview.source.deviceName || preview.source.deviceId.slice(0, 8)} {preview.sameDevice && <Badge>this device</Badge>}</div>
         <div className="text-muted">Exported</div><div>{new Date(preview.source.exportedAt).toLocaleString()} ({formatRelativeTime(preview.source.exportedAt)})</div>

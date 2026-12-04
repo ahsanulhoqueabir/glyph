@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" class="light">
+<head>
+<meta charset="utf-8" />
+<title>ChatGPT</title>
+<style>
+  body { margin: 0; font: 16px/1.6 system-ui, sans-serif; color: #0d0d0d; display: flex; }
+  nav { width: 240px; background: #f9f9f9; padding: 12px; height: 100vh; box-sizing: border-box; }
+  nav a { display: block; padding: 6px 8px; color: inherit; text-decoration: none; border-radius: 6px; font-size: 14px; }
+  nav a:hover { background: #ececec; }
+  main { flex: 1; height: 100vh; overflow: auto; }
+  .thread { max-width: 720px; margin: 0 auto; padding: 24px 32px 120px; }
+  article { padding: 16px 0; }
+  [data-message-author-role="user"] { display: flex; justify-content: flex-end; }
+  [data-message-author-role="user"] .whitespace-pre-wrap { background: #f4f4f4; border-radius: 18px; padding: 8px 16px; max-width: 70%; white-space: pre-wrap; }
+  pre { background: #f6f6f6; border-radius: 8px; padding: 12px; }
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<main><div class="thread" id="thread"></div></main>
+<script>
+/* A tiny stand-in for ChatGPT: same data attributes, SPA navigation via
+   pushState, and full re-render of message nodes on every navigation. */
+const PROJECT = 'g-p-67a1b2c3d4e5f60718293a4b5c6d7e8f';
+const DATA = {
+  'aaaa1111-0000-4000-8000-000000000001': { title: 'Rust ownership deep dive', messages: [
+    ['user', 'u1', '<div class="whitespace-pre-wrap">Explain Rust ownership briefly.</div>'],
+    ['assistant', 'a1', '<div class="markdown prose"><p>Ownership is Rust\'s most unique feature. It enables <strong>memory safety</strong> without a garbage collector.</p><pre><div>rust<button>Copy code</button></div><code>let s = String::from("hi");</code></pre><p>Each value has exactly one owner at a time.</p></div>'],
+    ['user', 'u2', '<div class="whitespace-pre-wrap">And borrowing?</div>'],
+    ['assistant', 'a2', '<div class="markdown prose"><p>Borrowing lets you reference data without taking ownership.</p><ul><li>Shared references are read-only.</li><li>Mutable references are exclusive.</li></ul></div>'],
+  ] },
+  'bbbb2222-0000-4000-8000-000000000002': { title: 'Thesis outline', project: true, messages: [
+    ['user', 'u1', '<div class="whitespace-pre-wrap">Draft an outline for my thesis on CRDTs.</div>'],
+    ['assistant', 'a1', '<div class="markdown prose"><p>Chapter one motivates local-first software and replicated data types.</p><p>Chapter two surveys convergence proofs and operation-based designs.</p></div>'],
+  ] },
+  'cccc3333-0000-4000-8000-000000000003': { title: 'Sourdough timing', messages: [
+    ['user', 'u1', '<div class="whitespace-pre-wrap">How long should bulk fermentation take?</div>'],
+    ['assistant', 'a1', '<div class="markdown prose"><p>Usually four to six hours at room temperature, until the dough rises by half.</p></div>'],
+  ] },
+};
+const edits = {};
+function pathFor(id) { return DATA[id].project ? `/g/${PROJECT}-thesis/c/${id}` : `/c/${id}`; }
+function current() { const m = location.pathname.match(/\/c\/([^/]+)/); return m && DATA[m[1]] ? m[1] : null; }
+function render() {
+  const id = current();
+  const nav = document.getElementById('nav');
+  nav.innerHTML = `<a href="/g/${PROJECT}-thesis/project">Thesis research</a>` + Object.keys(DATA).map((k) => `<a href="${pathFor(k)}">${DATA[k].title}</a>`).join('');
+  const thread = document.getElementById('thread');
+  thread.innerHTML = '';
+  if (!id) { document.title = 'ChatGPT'; return; }
+  document.title = DATA[id].title;
+  DATA[id].messages.forEach(([role, mid, html], i) => {
+    const art = document.createElement('article');
+    art.setAttribute('data-testid', 'conversation-turn-' + (i + 1));
+    const msgId = `${id.slice(0, 4)}-${mid}`;
+    art.innerHTML = `<div data-message-author-role="${role}" data-message-id="${msgId}">${edits[msgId] ?? html}</div>`;
+    thread.appendChild(art);
+  });
+}
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('nav a');
+  if (!a) return;
+  e.preventDefault();
+  history.pushState({}, '', a.getAttribute('href'));
+  // Simulate React: content appears asynchronously after navigation.
+  document.getElementById('thread').innerHTML = '';
+  setTimeout(render, 60);
+});
+window.addEventListener('popstate', render);
+window.__fake = { edit(msgId, html) { edits[msgId] = html; render(); }, render };
+render();
+</script>
+</body>
+</html>

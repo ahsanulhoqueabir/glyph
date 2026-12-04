@@ -30,4 +30,6 @@ canvas.paste(mark, ((side - w) // 2, (side - h) // 2), mark)
 for size in (16, 32, 48, 128):
     canvas.resize((size, size), Image.LANCZOS).save(ROOT / "public" / "icons" / f"icon-{size}.png")
 canvas.resize((256, 256), Image.LANCZOS).save(ROOT / "public" / "brand" / "glyph-mark.png")
+(ROOT / "src" / "shared" / "brand").mkdir(parents=True, exist_ok=True)
+canvas.resize((32, 32), Image.LANCZOS).save(ROOT / "src" / "shared" / "brand" / "glyph-mark-32.png", optimize=True)
 print("bbox", (x0, y0, x1, y1), "-> icons written")

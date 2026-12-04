@@ -4,6 +4,8 @@ import { NOTE_MAX_CHARS } from '../constants';
 
 const id = z.string().min(1).max(200);
 const ts = z.number().int().nonnegative();
+/** Only empty or http(s) URLs are accepted (blocks javascript:, chrome:, data: from imports). */
+export const safeUrl = z.string().max(4000).refine((u) => u === '' || /^https?:\/\//i.test(u), 'URL must be http(s)');
 const rev = z.string().regex(/^\d+-[0-9a-f]+$/, 'invalid rev');
 
 export const syncMetaSchema = z.object({
@@ -37,7 +39,7 @@ export const conversationSchema = syncMetaSchema.extend({
   platform: platformSchema,
   externalId: z.string().min(1).max(200),
   title: z.string().max(1000),
-  url: z.string().max(4000),
+  url: safeUrl,
   projectId: z.string().max(200).nullable(),
   projectName: z.string().max(1000).nullable(),
   lastAccessedAt: ts.optional().default(0),

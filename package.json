@@ -4,7 +4,7 @@
   "private": true,
   "description": "GLYPH — your personal annotation layer for AI conversations. Capture what matters. Keep what lasts.",
   "type": "module",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "scripts": {
     "dev": "vite build --watch --mode development",
     "build": "npm run build:pages && npm run build:content && node scripts/write-manifest.mjs",
@@ -13,7 +13,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "npm run build && node --test tests/e2e/",
+    "test:e2e": "npm run build && node --test tests/e2e/acceptance.test.mjs",
     "icons": "python3 scripts/make-icons.py"
   },
   "dependencies": {
