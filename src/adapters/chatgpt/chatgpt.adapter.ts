@@ -23,19 +23,30 @@ function cleanTitle(raw: string | null | undefined): string {
   return GENERIC_TITLES.has(t.toLowerCase()) ? '' : t;
 }
 
-function roleOf(el: Element): MessageRole {
-  const r = el.getAttribute('data-message-author-role');
-  return r === 'user' || r === 'assistant' ? r : 'unknown';
-}
-
-function toInfo(el: Element): MessageInfo | null {
+function legacyInfo(el: Element): MessageInfo | null {
   const id = el.getAttribute('data-message-id');
   if (!id) return null;
-  const role = roleOf(el);
+  const r = el.getAttribute('data-message-author-role');
+  const role: MessageRole = r === 'user' || r === 'assistant' ? r : 'unknown';
   const contentRoot =
     (role === 'assistant' ? el.querySelector(SEL.assistantContent) : el.querySelector(SEL.userContent)) ??
     el.querySelector(SEL.assistantContent) ?? el.querySelector(SEL.userContent) ?? el;
   return { id, element: el, role, contentRoot };
+}
+
+function toInfo(el: Element): MessageInfo | null {
+  if (el.matches(SEL.legacyMessage)) return legacyInfo(el);
+  if (el.matches(SEL.assistantMessage)) {
+    const id = el.getAttribute('data-chatgpt-selection-message-id');
+    if (!id) return null;
+    return { id, element: el, role: 'assistant', contentRoot: el.querySelector(SEL.assistantText) ?? el };
+  }
+  // Current-layout user message. The id list names the message; the unit key is the fallback.
+  const id =
+    el.getAttribute('data-chatgpt-search-message-ids')?.trim().split(/\s+/)[0] ||
+    el.getAttribute('data-chatgpt-search-unit-key')?.split(':')[0];
+  const contentRoot = el.querySelector(SEL.userText);
+  return id && contentRoot ? { id, element: el, role: 'user', contentRoot } : null;
 }
 
 export class ChatGptAdapter implements PlatformAdapter {
@@ -94,12 +105,15 @@ export class ChatGptAdapter implements PlatformAdapter {
   }
 
   findMessageById(doc: Document, messageId: string): MessageInfo | null {
-    const el = doc.querySelector(`[data-message-id="${cssEscape(messageId)}"]`);
-    return el ? toInfo(el) : null;
+    const direct = doc.querySelector(
+      `[data-message-id="${cssEscape(messageId)}"][data-message-author-role], [data-chatgpt-selection-message-id="${cssEscape(messageId)}"]`,
+    );
+    if (direct) return toInfo(direct);
+    return this.listMessages(doc).find((m) => m.id === messageId) ?? null;
   }
 
   shouldSkip(el: Element): boolean {
-    return commonSkip(el) || el.matches(SEL.hiddenMath);
+    return commonSkip(el) || el.matches(SEL.excluded);
   }
 
   getObserveRoot(doc: Document): Element {

@@ -356,3 +356,32 @@ test('visual snapshots (only with GLYPH_SHOTS)', { skip: !SHOTS }, async () => {
   await popup.waitForTimeout(200);
   await shot(popup, '13-popup');
 });
+
+test('current chatgpt.com layout: highlight user and assistant text, restore after reload', async () => {
+  const id = 'dddd4444-0000-4000-8000-000000000004';
+  const userMsg = (turn, text) => `<div data-chatgpt-search-unit-key="${turn}:0:user" data-chatgpt-search-message-ids="${turn}"><div data-user-message-bubble="true"><div class="text-size-chat" style="white-space:pre-wrap"><span class="whitespace-pre-wrap">${text}</span></div></div></div>`;
+  const reply = (mid, text) => `<div data-chatgpt-search-unit-key="${mid}:4:assistant"><div data-response-body="${mid}"><div data-chatgpt-selection-message-id="${mid}"><div data-selected-text-overlay-target=""><p>${text}</p></div></div></div></div>`;
+  const body = `<!doctype html><title>New layout</title><main style="padding:80px">${userMsg('turn-d1', 'Why do leaves change colour in autumn?')}${reply('reply-d1', 'Chlorophyll breaks down and reveals other pigments.')}</main>`;
+  const chat = await A.ctx.newPage();
+  await chat.route(`https://chatgpt.com/c/${id}`, (route) => route.fulfill({ contentType: 'text/html', body }));
+  await chat.goto(`https://chatgpt.com/c/${id}`);
+  await chat.waitForSelector('glyph-root', { state: 'attached' });
+
+  const pick = (selector, color) => chat.evaluate((sel) => {
+    const el = document.querySelector(sel);
+    const r = document.createRange(); r.selectNodeContents(el);
+    getSelection().removeAllRanges(); getSelection().addRange(r);
+    el.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }));
+  }, selector).then(() => chat.locator(`[data-glyph-toolbar="create"] [data-color="${color}"]`).click());
+
+  await pick('[data-chatgpt-selection-message-id] p', 'yellow');
+  await waitForAnchored(A, chat, 1, 'assistant highlight');
+  await pick('[data-user-message-bubble] span', 'blue');
+  await waitForAnchored(A, chat, 2, 'user highlight');
+  await chat.reload();
+  await waitForAnchored(A, chat, 2, 'after reload');
+  const p = await painted(chat);
+  assert.deepEqual([p.yellow, p.blue], [1, 1]);
+  await chat.close();
+});
+

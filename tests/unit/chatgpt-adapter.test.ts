@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ChatGptAdapter, parseChatGptPath } from '@/adapters/chatgpt/chatgpt.adapter';
 import { conversationKey } from '@/shared/types/identity';
-import { chatgptFixture } from '../fixtures/chatgpt';
+import { ASSISTANT_1, chatgptCurrentHtml, chatgptFixture } from '../fixtures/chatgpt';
 
 const CID = '6751f0aa-1234-8000-9abc-0123456789ab';
 const PROJECT = 'g-p-67a1b2c3d4e5f60718293a4b5c6d7e8f';
@@ -73,5 +73,29 @@ describe('ChatGPT adapter', () => {
     expect(adapter.shouldSkip(el)).toBe(true);
     expect(adapter.shouldSkip(document.createElement('button'))).toBe(true);
     expect(adapter.shouldSkip(document.createElement('p'))).toBe(false);
+  });
+});
+
+describe('ChatGPT adapter: current layout', () => {
+  const adapter = new ChatGptAdapter();
+
+  it('lists user and assistant messages with clean content roots', () => {
+    document.body.innerHTML = chatgptCurrentHtml();
+    const msgs = adapter.listMessages(document);
+    expect(msgs.map((m) => [m.id, m.role])).toEqual([['turn-1', 'user'], ['reply-turn-1', 'assistant'], ['turn-2', 'user'], ['reply-turn-2', 'assistant']]);
+    expect(msgs[0]!.contentRoot.textContent).toBe('Explain Rust ownership briefly.');
+    expect(msgs[1]!.contentRoot.textContent?.trim()).toBe(ASSISTANT_1);
+  });
+
+  it('finds messages from selected text and by id', () => {
+    document.body.innerHTML = chatgptCurrentHtml();
+    for (const m of adapter.listMessages(document)) {
+      const text = document.createTreeWalker(m.contentRoot, NodeFilter.SHOW_TEXT);
+      let n = text.nextNode();
+      while (n && !n.textContent?.trim()) n = text.nextNode();
+      expect(adapter.findMessageForNode(n!)?.id).toBe(m.id);
+      expect(adapter.findMessageById(document, m.id)?.role).toBe(m.role);
+    }
+    expect(adapter.findMessageById(document, 'missing')).toBeNull();
   });
 });
