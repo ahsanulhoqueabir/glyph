@@ -1,0 +1,25 @@
+name: Platform support request
+description: Ask for (or offer to build) support for another AI platform
+labels: ["adapter"]
+body:
+  - type: markdown
+    attributes:
+      value: See docs/PLATFORM_ADAPTERS.md for what an adapter needs.
+  - type: input
+    id: platform
+    attributes:
+      label: Platform and URL
+      placeholder: "Claude — https://claude.ai"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: What you know about its page structure
+      description: Conversation URL format, how messages are marked up, whether messages have stable ids.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contribution
+      options:
+        - label: I'm willing to implement and test this adapter.

@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-* Node.js 20+ (developed with Node 22) and npm
+* Node.js 20+ (`.nvmrc` pins 22) and npm
 * Chrome/Chromium 116+ (side panel API, CSS Custom Highlight API)
 * Python 3 + Pillow — only to regenerate icons from the brand source
 
@@ -13,9 +13,11 @@
 | `npm install` | install dependencies |
 | `npm run build` | build pages + service worker, content script (IIFE), write `dist/manifest.json` |
 | `npm run dev` | rebuild pages on change (re-run `npm run build:content` for content-script changes) |
+| `npm run lint` | ESLint (TypeScript, React hooks, no `innerHTML` in `src/`) |
 | `npm run typecheck` | strict TypeScript check |
 | `npm test` | unit + integration tests (Vitest, jsdom, fake-indexeddb) |
 | `npm run test:e2e` | build, then drive the real extension in Chromium (Playwright) |
+| `npm run check` | lint + typecheck + tests + build |
 | `npm run icons` | regenerate icons from `brand/source/glyph-logo-source.png` |
 
 ## Loading the extension
@@ -51,7 +53,12 @@ the source image and rerun to rebrand. UI colours are design tokens in
 
 ## Conventions
 
+See [CONTRIBUTING.md](../CONTRIBUTING.md) for the full coding standards, branch
+strategy and pull request process. In short:
+
+
 * Strict TypeScript (`noUncheckedIndexedAccess`), path alias `@/` → `src/`.
+  TypeScript is pinned to 6.0.x because `typescript-eslint` doesn't support 7.x yet.
 * Platform DOM knowledge only in `src/adapters/<platform>/`.
 * All writes go through services inside Dexie transactions and are validated
   by Zod at the API boundary (`src/shared/schemas/api.ts`).

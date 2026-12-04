@@ -2,9 +2,9 @@
   "name": "glyph",
   "version": "0.1.0",
   "private": true,
-  "description": "GLYPH — your personal annotation layer for AI conversations. Capture what matters. Keep what lasts.",
+  "description": "GLYPH \u2014 your personal annotation layer for AI conversations. Capture what matters. Keep what lasts.",
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "scripts": {
     "dev": "vite build --watch --mode development",
     "build": "npm run build:pages && npm run build:content && node scripts/write-manifest.mjs",
@@ -14,7 +14,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "npm run build && node --test tests/e2e/acceptance.test.mjs",
-    "icons": "python3 scripts/make-icons.py"
+    "icons": "python3 scripts/make-icons.py",
+    "lint": "eslint .",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build"
   },
   "dependencies": {
     "dexie": "^4.4.7",
@@ -24,17 +26,34 @@
     "zod": "^3.25.76"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/chrome": "^0.3.9",
     "@types/node": "^26.6.11",
     "@types/react": "^18.3.32",
     "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "fake-indexeddb": "^6.2.8",
+    "globals": "^17.15.0",
     "jsdom": "^31.0.1",
+    "playwright": "^1.63.0",
     "tailwindcss": "^4.3.5",
-    "typescript": "^7.0.2",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.74.0",
     "vite": "^8.4.1",
     "vitest": "^5.1.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ahsanulhoqueabir/glyph.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ahsanulhoqueabir/glyph/issues"
+  },
+  "homepage": "https://github.com/ahsanulhoqueabir/glyph#readme",
+  "engines": {
+    "node": ">=20"
   }
 }

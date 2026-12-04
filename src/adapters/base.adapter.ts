@@ -67,5 +67,5 @@ export function commonSkip(el: Element): boolean {
 export function cssEscape(value: string): string {
   const css = (globalThis as { CSS?: { escape?: (s: string) => string } }).CSS;
   if (css?.escape) return css.escape(value);
-  return value.replace(/["\\\]\[]/g, '\\$&');
+  return value.replace(/["\\\][]/g, '\\$&');
 }

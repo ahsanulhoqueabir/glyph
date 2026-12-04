@@ -1,10 +1,20 @@
 # Testing
 
 ```bash
+npm run lint        # ESLint
 npm run typecheck   # strict TypeScript
 npm test            # unit + integration (Vitest)
 npm run test:e2e    # builds, then drives the real extension in Chromium
 ```
+
+## Continuous integration
+
+`.github/workflows/ci.yml` runs on pushes to `main`, on pull requests and on
+manual dispatch:
+
+* **check:** `npm ci`, lint, typecheck, unit/integration tests, build, a check
+  that the extension files exist, and upload of `dist/` as an artifact.
+* **e2e:** installs Playwright's Chromium and runs `npm run test:e2e`.
 
 ## Unit and integration tests (Vitest)
 
@@ -63,7 +73,7 @@ results.
 ## What was NOT verified
 
 * **The live chatgpt.com site.** It requires a logged-in account and isn't
-  reachable from the CI sandbox. The adapter's selectors
+  reachable from the development sandbox or CI. The adapter's selectors
   (`[data-message-author-role][data-message-id]`, `.markdown`,
   `.whitespace-pre-wrap`, `/c/…`, `/g/g-p-…/c/…`) reflect ChatGPT's markup as
   understood at implementation time, but **must be checked manually** on the

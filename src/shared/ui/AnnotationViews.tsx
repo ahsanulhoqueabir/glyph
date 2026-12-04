@@ -4,7 +4,7 @@ import { api } from '../messaging/client';
 import type { Annotation, Bookmark, Note } from '../types/models';
 import { formatRelativeTime } from '../utils/text';
 import { notesByAnnotation } from '@/core/annotation-engine';
-import { Badge, Button, ColorDot, ColorPicker, cx, EmptyState, Icon, IconButton, InlineEditor } from './components';
+import { Badge, Button, ColorPicker, cx, EmptyState, Icon, IconButton, InlineEditor } from './components';
 
 export interface ItemActions {
   /** Scroll the live page to an item (side panel only). */

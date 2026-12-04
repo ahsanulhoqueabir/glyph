@@ -23,7 +23,6 @@ export function useLiveQuery<T>(load: () => Promise<T>, deps: unknown[] = []): {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const seq = useRef(0);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   const run = useCallback(() => {
     const s = ++seq.current;
     setLoading(true);

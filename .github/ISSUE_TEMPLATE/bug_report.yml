@@ -1,0 +1,69 @@
+name: Bug report
+description: Something in GLYPH doesn't work as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Security issues:** please follow SECURITY.md instead of filing here.
+        Please don't paste private conversation content; a short description or a redacted snippet is enough.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a ChatGPT conversation
+        2. Select text in an assistant reply
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Highlighting / toolbar
+        - Restoration (highlights missing, orphaned or misplaced)
+        - Notes or bookmarks
+        - Side panel
+        - Dashboard or search
+        - Import / export / conflicts
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: page
+    attributes:
+      label: Conversation type
+      options:
+        - Normal conversation
+        - Project conversation
+        - Custom GPT conversation
+        - Not specific to a conversation
+  - type: input
+    id: glyph
+    attributes:
+      label: GLYPH version or commit
+      placeholder: "0.1.0 (see Dashboard → Settings) or a commit hash"
+    validations:
+      required: true
+  - type: input
+    id: chrome
+    attributes:
+      label: Chrome version and OS
+      placeholder: "Chrome 131, macOS 15"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console errors
+      description: Errors from the page console or the GLYPH service worker (chrome://extensions → GLYPH → service worker), if any.
+      render: text
