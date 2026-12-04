@@ -52,8 +52,12 @@ interface MessageInfo { id: string; element: Element; contentRoot: Element; role
 ## ChatGPT adapter
 
 * `selectors.ts` holds every selector; a site change should be a one-file fix.
-* Messages: `[data-message-author-role][data-message-id]`; content root is
-  `.markdown` (assistant) or `.whitespace-pre-wrap` (user).
+* Current layout: assistant messages are `[data-chatgpt-selection-message-id]`
+  (content root `[data-selected-text-overlay-target]`); user messages are
+  `[data-chatgpt-search-unit-key$=":user"]` (content root is the bubble's
+  `.whitespace-pre-wrap`).
+* Legacy layout (still accepted): `[data-message-author-role][data-message-id]`;
+  content root is `.markdown` (assistant) or `.whitespace-pre-wrap` (user).
 * URLs: `/c/<id>`, `/g/g-p-<project>-<slug>/c/<id>` (Projects),
   `/g/g-<gpt>-<slug>/c/<id>` (custom GPTs — not treated as projects).
 * Title: the sidebar link for the conversation, else `document.title` (generic

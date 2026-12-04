@@ -9,6 +9,10 @@ All notable changes to GLYPH are documented here. The format follows
 No release has been published yet. This section describes what the first
 release, 0.1.0, will contain.
 
+### Fixed
+
+- Highlighting, notes and bookmarks work again on the new chatgpt.com page layout.
+
 ### Added
 
 - ChatGPT support (`chatgpt.com`, `chat.openai.com`): normal and Project
